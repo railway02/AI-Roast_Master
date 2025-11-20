@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="bg-gradient"></view>
+
+  <view class="content">
+    <view class="header">
+      <text class="app-title">AI Roast Master</text>
+      <text class="app-subtitle">让 AI 用毒舌吐槽治愈你</text>
+    </view>
+
+    <view class="stats-row">
+      <view class="glass-card stat-card">
+        <text class="stat-num">{{stats.total}}</text>
+        <text class="stat-label">总毒舌</text>
+      </view>
+      <view class="glass-card stat-card">
+        <text class="stat-num">{{stats.today}}</text>
+        <text class="stat-label">今日</text>
+      </view>
+    </view>
+
+    <view class="glass-card input-section">
+      <text class="section-title">输入你的槽点 / Type Complaint</text>
+      <textarea 
+        class="input-area" 
+        placeholder="在这里输入你的烦恼... (例如: 我不想写作业)" 
+        placeholder-class="placeholder-style"
+        bindinput="onInput"
+        value="{{complaint}}"
+      ></textarea>
+      
+      <button 
+        class="roast-btn {{isRoasting ? 'disabled' : ''}}" 
+        bindtap="handleRoast" 
+        disabled="{{isRoasting}}"
+      >
+        {{btnText}}
+      </button>
+    </view>
+
+    <view class="list-section">
+      <view class="list-header">
+        <text class="section-title">吐槽记录 / Roast History</text>
+        <view class="clear-btn" bindtap="clearHistory">清空记录</view>
+      </view>
+
+      <block wx:if="{{roastHistory.length === 0}}">
+        <view class="empty-state">
+          <text>还没有吐槽记录，快来找虐吧~</text>
+        </view>
+      </block>
+
+      <block wx:for="{{roastHistory}}" wx:key="id">
+        <view class="glass-card list-item">
+          <text class="roast-text">“{{item.roast}}”</text>
+          <view class="meta-info">
+            <text class="meta-complaint">原槽点: {{item.complaint}}</text>
+            <text class="meta-time">{{item.timeStr}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+  </view>
+</view>
